@@ -1,0 +1,1580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1b">
+<title>A Little Birthday Wish ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --bg: #100b1b;
+    --card: #21152f;
+    --purple: #b394eb;
+    --light: #eadcff;
+    --muted: #b4a5c8;
+    --border: #ffffff15;
+    --glow: #a778eb35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--light);
+    background:
+        radial-gradient(ellipse at 20% 10%, #362050 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 85%, #2b194b 0%, transparent 45%),
+        #100b1b;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid #e0c4ff;
+    outline-offset: 5px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Night sky */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #eadcff;
+    box-shadow: 0 0 8px #d4b9ff;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .12; }
+    50% { opacity: .9; }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #eddbff);
+    transform: rotate(-35deg);
+    opacity: 0;
+    animation: shooting 9s linear infinite;
+}
+
+@keyframes shooting {
+    0%, 65% { opacity: 0; translate: 0 0; }
+    70% { opacity: 1; }
+    85% { opacity: 0; translate: -400px 280px; }
+    100% { opacity: 0; }
+}
+
+.orb {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: #9d6ee41c;
+    filter: blur(80px);
+    animation: drift 12s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    top: -80px;
+    left: -60px;
+}
+
+.orb.two {
+    bottom: -80px;
+    right: -60px;
+    background: #8459c530;
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    to { transform: translate(60px, 45px); }
+}
+
+/* Full-screen page layout */
+
+#viewport {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+#experience {
+    width: 440px;
+    max-width: 100%;
+    transform-origin: center;
+}
+
+.shell {
+    position: relative;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg, #261936ed, #181020f5
+    );
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 25px 100px #00000050,
+        0 0 60px #a47be210,
+        inset 0 1px 0 #ffffff08;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.brand {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #cab0ed;
+}
+
+.counter {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 23px;
+}
+
+.progress span {
+    flex: 1;
+    height: 3px;
+    background: #ffffff0d;
+    border-radius: 10px;
+    transition: background .4s;
+}
+
+.progress span.active {
+    background: #bb95f1;
+    box-shadow: 0 0 10px #bb95f155;
+}
+
+.page {
+    text-align: center;
+    animation: enter .55s ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.eyebrow {
+    display: block;
+    font-size: 10px;
+    color: #b79bdc;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.18;
+}
+
+h1 {
+    font-size: clamp(42px, 11vw, 55px);
+    background: linear-gradient(
+        135deg, #fff0ff, #b591ed
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 31px;
+}
+
+.description {
+    margin: 15px auto;
+    max-width: 315px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #b496dc;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 45px;
+    height: 1px;
+    background: #c3a0e52b;
+}
+
+/* Buttons */
+
+.primary {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #d5b8ff35;
+    border-radius: 14px;
+    background: linear-gradient(
+        120deg, #a17cdb, #8054be
+    );
+    color: white;
+    font-weight: 500;
+    font-size: 13px;
+    box-shadow: 0 6px 24px #9364dc30;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.primary:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #a97aef50;
+}
+
+.primary:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+.secondary {
+    width: 100%;
+    padding: 12px;
+    color: #cbb6e5;
+    border: 1px solid #b38cde30;
+    background: #a77adb0b;
+    border-radius: 14px;
+    font-size: 12px;
+    transition: background .2s;
+}
+
+.secondary:hover {
+    background: #a77adb20;
+}
+
+.actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.back {
+    border: none;
+    background: none;
+    color: #ae9bbf;
+    font-size: 11px;
+    padding: 10px 16px;
+    margin-top: 8px;
+}
+
+.back:hover {
+    color: white;
+}
+
+.small {
+    font-size: 10px;
+    color: #ac97c2;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #88769e;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-top: 18px;
+}
+
+/* Anime-inspired illustration */
+
+.illustration {
+    width: 210px;
+    max-width: 85%;
+    height: auto;
+    margin: 0 auto 12px;
+    display: block;
+    animation: floating 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #b68ae828);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+}
+
+@keyframes blink {
+    0%, 45%, 49%, 100% { transform: scaleY(1); }
+    47% { transform: scaleY(.08); }
+}
+
+/* Birthday cake */
+
+.cake-area {
+    position: relative;
+    height: 220px;
+    display: grid;
+    place-items: end center;
+    padding-bottom: 25px;
+}
+
+.cake {
+    position: relative;
+    width: 190px;
+    height: 140px;
+}
+
+.plate {
+    position: absolute;
+    left: -15px;
+    bottom: -10px;
+    width: 220px;
+    height: 17px;
+    border-radius: 50%;
+    background: #59436f;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 52px;
+    background: linear-gradient(90deg, #7851ad, #ae86d9);
+    border-radius: 12px;
+    box-shadow: inset 0 -8px 0 #00000014;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 45px;
+    left: 15px;
+    width: 160px;
+    height: 45px;
+    background: linear-gradient(90deg, #c6a1e1, #9d70c8);
+    border-radius: 10px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 84px;
+    left: 30px;
+    width: 130px;
+    height: 40px;
+    border-radius: 10px;
+    background: #d8c2f2;
+}
+
+.frosting {
+    position: absolute;
+    left: 30px;
+    bottom: 109px;
+    width: 130px;
+    height: 15px;
+    border-radius: 10px;
+    background: #f0e2ff;
+    display: flex;
+    justify-content: space-around;
+}
+
+.frosting i {
+    width: 16px;
+    height: 25px;
+    border-radius: 0 0 12px 12px;
+    background: #f0e2ff;
+}
+
+.cake-stars {
+    position: absolute;
+    bottom: 13px;
+    left: 0;
+    width: 100%;
+    font-size: 15px;
+    color: #ecd8ff;
+    letter-spacing: 12px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 123px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 35px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg, #c9a4ec 0 5px, #f7edff 5px 10px
+    );
+}
+
+.flame {
+    position: absolute;
+    top: -25px;
+    left: -3px;
+    width: 18px;
+    height: 23px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(
+        at bottom, #fffbd0, #ffc47c, #f3a15b
+    );
+    box-shadow:
+        0 0 25px #ffbb6f90,
+        0 0 60px #ffbb6f30;
+    animation: flicker .7s infinite alternate;
+    transform-origin: bottom center;
+    transition: opacity .5s;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-6deg) scale(.95); }
+    to { transform: rotate(6deg) scale(1.07); }
+}
+
+.flame.out {
+    opacity: 0;
+    animation: none;
+}
+
+/* Animated envelope */
+
+.envelope-wrap {
+    padding: 45px 0 15px;
+}
+
+.envelope {
+    display: block;
+    width: 220px;
+    max-width: 95%;
+    height: 142px;
+    margin: auto;
+    position: relative;
+    border: none;
+    border-radius: 8px;
+    background: #644788;
+    perspective: 800px;
+    box-shadow: 0 15px 30px #00000035;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #8964b7;
+    clip-path: polygon(
+        0 0, 50% 60%, 100% 0,
+        100% 100%, 0 100%
+    );
+    z-index: 3;
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #b08ad9;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    z-index: 5;
+    transform-origin: top;
+    transition: transform .55s;
+}
+
+.paper {
+    position: absolute;
+    left: 8%;
+    top: 10px;
+    width: 84%;
+    height: 115px;
+    background: #ede2fa;
+    border-radius: 6px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    color: #9363be;
+    font-size: 35px;
+    transition: transform .65s .15s;
+}
+
+.seal {
+    position: absolute;
+    z-index: 6;
+    left: calc(50% - 19px);
+    top: 62px;
+    width: 38px;
+    height: 38px;
+    background: #65428e;
+    border: 1px solid #d3b8ed50;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #e9d6ff;
+    font-size: 20px;
+    box-shadow: 0 0 18px #cba0ff30;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .paper {
+    transform: translateY(-55px);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.letter {
+    background: #c2a2eb09;
+    border: 1px solid #c2a2eb20;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 18px;
+    text-align: left;
+    animation: enter .6s both;
+}
+
+.letter p {
+    color: #d1c1e3;
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    font-weight: 300;
+}
+
+.letter p:last-child {
+    margin-bottom: 0;
+}
+
+.signature {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: #d4b3f6 !important;
+}
+
+/* Secret star */
+
+.magic-star {
+    width: 130px;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    margin: 20px auto;
+    border: 1px solid #c4a2ff25;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle, #b68bf324, transparent 70%
+    );
+    color: #d6b7ff;
+    font-size: 72px;
+    text-shadow: 0 0 30px #bb92ff90;
+    animation: pulse 3s infinite;
+    transition: scale .2s;
+}
+
+.magic-star:hover {
+    scale: 1.07;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px #bc94f510;
+    }
+    50% {
+        box-shadow: 0 0 45px #bc94f540;
+    }
+}
+
+.secret-quote {
+    margin: 20px 0;
+    padding: 23px 18px;
+    border: 1px solid #c2a2eb20;
+    border-radius: 16px;
+    background: #b391df09;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: #ddc8f5;
+    font-size: 19px;
+    line-height: 1.7;
+    animation: enter .7s both;
+}
+
+/* Final page */
+
+.final-moon {
+    width: 160px;
+    height: 160px;
+    margin: 12px auto 25px;
+    display: block;
+    animation: floating 4s infinite;
+    filter: drop-shadow(0 0 30px #bd93f53b);
+}
+
+.wish-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.wish-tags span {
+    padding: 8px 12px;
+    color: #cfb6ed;
+    border: 1px solid #c6a4ef20;
+    border-radius: 30px;
+    font-size: 11px;
+    background: #c6a4ef09;
+}
+
+/* Confetti */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@media (max-width: 400px) {
+    .shell {
+        padding: 20px;
+        border-radius: 24px;
+    }
+
+    .illustration {
+        width: 185px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .letter {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="shooting-star"
+         style="top:20%;right:10%"></div>
+    <div class="shooting-star"
+         style="top:45%;right:5%;animation-delay:-4s"></div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div id="viewport">
+<main id="experience">
+<div class="shell">
+
+    <header class="header">
+        <span class="brand">✦ A birthday story</span>
+        <span class="counter" id="counter">01 / 05</span>
+    </header>
+
+    <div class="progress" id="progress"
+         aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- PAGE 1: WELCOME -->
+
+    <section class="page" id="welcome">
+
+        <svg class="illustration"
+             viewBox="0 0 260 240"
+             role="img"
+             aria-label="Cute anime-inspired cat sitting on a purple crescent moon">
+
+            <defs>
+                <linearGradient id="moonColor"
+                                x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e9d4ff"/>
+                    <stop offset="1" stop-color="#9868d5"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Crescent moon -->
+            <path d="M151 13
+                     A103 103 0 1 0 232 168
+                     A87 87 0 0 1 151 13Z"
+                  fill="url(#moonColor)"/>
+
+            <!-- Stars -->
+            <g fill="#ead9ff">
+                <path d="M215 28l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+                <path d="M49 26l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+                <path d="M234 94l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+                <circle cx="184" cy="12" r="2"/>
+                <circle cx="34" cy="93" r="2.5"/>
+                <circle cx="223" cy="142" r="2"/>
+            </g>
+
+            <!-- Cat tail -->
+            <path d="M173 177Q220 192 208 150"
+                  stroke="#e7d9f5" stroke-width="14"
+                  fill="none" stroke-linecap="round"/>
+
+            <!-- Cat body -->
+            <ellipse cx="133" cy="169" rx="39" ry="42"
+                     fill="#eee5f8"
+                     stroke="#8e72b2" stroke-width="2"/>
+
+            <!-- Cat ears -->
+            <path d="M80 102L76 52Q77 45 84 49L117 76Z"
+                  fill="#eee5f8"
+                  stroke="#8e72b2" stroke-width="2"/>
+
+            <path d="M184 102L189 52Q188 45 180 49L149 76Z"
+                  fill="#eee5f8"
+                  stroke="#8e72b2" stroke-width="2"/>
+
+            <path d="M86 76L84 58 106 76Z"
+                  fill="#c7a0dd"/>
+
+            <path d="M179 76L181 58 159 76Z"
+                  fill="#c7a0dd"/>
+
+            <!-- Cat head -->
+            <ellipse cx="133" cy="113" rx="64" ry="49"
+                     fill="#eee5f8"
+                     stroke="#8e72b2" stroke-width="2"/>
+
+            <!-- Eyes -->
+            <g class="eye">
+                <ellipse cx="108" cy="110"
+                         rx="10" ry="15" fill="#51366d"/>
+                <ellipse cx="158" cy="110"
+                         rx="10" ry="15" fill="#51366d"/>
+                <circle cx="105" cy="105" r="3.5" fill="#fff"/>
+                <circle cx="155" cy="105" r="3.5" fill="#fff"/>
+            </g>
+
+            <!-- Blush -->
+            <ellipse cx="91" cy="129" rx="11" ry="5"
+                     fill="#d6a2d6"/>
+            <ellipse cx="175" cy="129" rx="11" ry="5"
+                     fill="#d6a2d6"/>
+
+            <!-- Mouth -->
+            <path d="M129 123Q133 120 137 123L133 127Z"
+                  fill="#b78fc9"/>
+
+            <path d="M133 127Q129 135 123 130
+                     M133 127Q137 135 143 130"
+                  stroke="#9673ac" stroke-width="2"
+                  fill="none" stroke-linecap="round"/>
+
+            <!-- Bow -->
+            <path d="M122 150L103 140Q97 153 104 163L122 155
+                     L162 163Q168 153 162 140L143 150Z"
+                  fill="#9d72d0"/>
+
+            <circle cx="133" cy="152" r="8"
+                    fill="#7952b0"/>
+
+            <!-- Gift -->
+            <rect x="108" y="172" width="50" height="40"
+                  rx="5" fill="#7953a9"/>
+
+            <rect x="103" y="165" width="60" height="13"
+                  rx="4" fill="#b28be0"/>
+
+            <rect x="128" y="165" width="10" height="47"
+                  fill="#e8c8f8"/>
+
+            <path d="M133 165C104 161 113 143 130 158
+                     L133 165C162 161 153 143 136 158Z"
+                  fill="#e8c8f8"/>
+
+            <!-- Paws -->
+            <ellipse cx="105" cy="181" rx="11" ry="9"
+                     fill="#eee5f8" stroke="#8e72b2"/>
+
+            <ellipse cx="161" cy="181" rx="11" ry="9"
+                     fill="#eee5f8" stroke="#8e72b2"/>
+
+        </svg>
+
+        <span class="eyebrow">A little surprise for you</span>
+
+        <h1>Happy<br>Birthday!</h1>
+
+        <p class="description">
+            The stars shine a little differently tonight.
+            Maybe it's because today belongs to someone special.
+        </p>
+
+        <div class="divider">✧</div>
+
+        <button class="primary" data-go="cake">
+            Begin your little surprise →
+        </button>
+
+        <p class="small">
+            Just a little something to make you smile.
+        </p>
+
+    </section>
+
+    <!-- PAGE 2: BIRTHDAY CAKE -->
+
+    <section class="page" id="cake" hidden>
+
+        <span class="eyebrow">Chapter 01</span>
+
+        <h2>Make a wish.</h2>
+
+        <p class="description">
+            Close your eyes for a moment and think of
+            something you've always wished for.
+        </p>
+
+        <div class="cake-area" aria-hidden="true">
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top"></div>
+
+                <div class="frosting">
+                    <i></i><i></i><i></i><i></i>
+                </div>
+
+                <div class="cake-stars">✧ ♡ ✧</div>
+
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="description" id="wishStatus"
+           aria-live="polite">
+            Whenever you're ready...
+        </p>
+
+        <div class="actions">
+
+            <button class="primary" id="wishButton">
+                Blow out the candle ✦
+            </button>
+
+            <button class="secondary"
+                    id="cakeContinue"
+                    data-go="letter"
+                    hidden>
+                Continue your surprise →
+            </button>
+
+        </div>
+
+        <button class="back" data-go="welcome">
+            ← Go back
+        </button>
+
+    </section>
+
+    <!-- PAGE 3: BIRTHDAY LETTER -->
+
+    <section class="page" id="letter" hidden>
+
+        <span class="eyebrow">Chapter 02</span>
+
+        <h2>A letter for you.</h2>
+
+        <div id="envelopeView">
+
+            <p class="description">
+                Nothing fancy. Just a few words
+                I wanted you to have today.
+            </p>
+
+            <div class="envelope-wrap">
+
+                <button class="envelope"
+                        id="envelope"
+                        aria-label="Open birthday letter"
+                        aria-expanded="false"
+                        aria-controls="letterContent">
+
+                    <span class="paper">✧</span>
+                    <span class="envelope-front"></span>
+                    <span class="envelope-flap"></span>
+                    <span class="seal">♡</span>
+
+                </button>
+
+            </div>
+
+            <p class="small">Tap the envelope to open it.</p>
+
+        </div>
+
+        <div class="letter" id="letterContent" hidden>
+
+            <p class="signature">
+                Hey, birthday girl!
+            </p>
+
+            <p>
+                Happy birthday! I hope your day is filled
+                with laughter, good food, little surprises,
+                and moments worth remembering.
+            </p>
+
+            <p>
+                May this year bring you closer to your dreams,
+                give you peace during difficult days, and
+                countless reasons to smile.
+            </p>
+
+            <p>
+                Some people make ordinary days feel a little
+                brighter without even realizing it.
+                I hope you know you're one of those people.
+            </p>
+
+            <p>
+                Keep being yourself, enjoy the little things,
+                and always remember to take care of yourself.
+            </p>
+
+            <p class="signature">
+                I hope life is especially kind to you,
+                today and always. ♡
+            </p>
+
+        </div>
+
+        <div class="actions">
+            <button class="primary"
+                    id="letterContinue"
+                    data-go="secret"
+                    hidden>
+                There's one more thing →
+            </button>
+        </div>
+
+        <button class="back" data-go="cake">
+            ← Go back
+        </button>
+
+    </section>
+
+    <!-- PAGE 4: SECRET MESSAGE -->
+
+    <section class="page" id="secret" hidden>
+
+        <span class="eyebrow">Chapter 03</span>
+
+        <h2>A little secret.</h2>
+
+        <p class="description">
+            Some wishes are too small for the universe,
+            but too meaningful to leave unsaid.
+        </p>
+
+        <button class="magic-star"
+                id="starButton"
+                aria-label="Reveal secret birthday message"
+                aria-expanded="false"
+                aria-controls="secretMessage">
+            ✦
+        </button>
+
+        <p class="small" id="starHint">
+            Touch the star to reveal a little wish.
+        </p>
+
+        <div class="secret-quote"
+             id="secretMessage"
+             hidden>
+
+            Of all the ordinary days in a year,
+            I'm glad there's one dedicated to
+            celebrating someone like you.
+
+            <div class="divider">♡</div>
+
+            <span style="font-size:13px;
+                         font-family:Outfit,sans-serif;
+                         font-style:normal;
+                         color:#bca7d4">
+
+                I hope you receive the same happiness
+                your presence brings to others,
+                even when you don't notice it.
+
+            </span>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="primary"
+                    id="secretContinue"
+                    data-go="ending"
+                    hidden>
+                One last birthday wish →
+            </button>
+
+        </div>
+
+        <button class="back" data-go="letter">
+            ← Go back
+        </button>
+
+    </section>
+
+    <!-- PAGE 5: ENDING -->
+
+    <section class="page" id="ending" hidden>
+
+        <svg class="final-moon"
+             viewBox="0 0 180 180"
+             role="img"
+             aria-label="Purple crescent moon surrounded by glowing stars">
+
+            <circle cx="90" cy="90" r="80"
+                    fill="#a47be20b"
+                    stroke="#b797e525"/>
+
+            <circle cx="90" cy="90" r="68"
+                    fill="none"
+                    stroke="#b797e515"/>
+
+            <path d="M105 28
+                     A62 62 0 1 0 143 133
+                     A56 56 0 0 1 105 28Z"
+                  fill="#c6a6f0"/>
+
+            <g fill="#f2e4ff">
+                <path d="M135 43l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+                <path d="M154 90l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+                <path d="M117 83C104 70 96 88 117 101C138 88 130 70 117 83Z"/>
+                <circle cx="39" cy="31" r="2"/>
+                <circle cx="145" cy="25" r="2"/>
+                <circle cx="34" cy="143" r="2"/>
+            </g>
+
+        </svg>
+
+        <span class="eyebrow">The final chapter</span>
+
+        <h2>Here's to another<br>beautiful year.</h2>
+
+        <p class="description">
+            May happiness find you in unexpected places,
+            may your dreams feel a little closer,
+            and may you never run out of reasons to smile.
+        </p>
+
+        <div class="wish-tags">
+            <span>✦ Happiness</span>
+            <span>☾ Peace</span>
+            <span>♡ Good health</span>
+            <span>✧ New memories</span>
+        </div>
+
+        <div class="divider">♡</div>
+
+        <p class="signature" style="font-size:18px">
+            Happy Birthday, once again.
+        </p>
+
+        <p class="small">
+            From someone who's glad you're here.
+        </p>
+
+        <div class="actions">
+
+            <button class="primary" id="celebrateButton">
+                Celebrate again ✨
+            </button>
+
+            <button class="secondary" id="replayButton">
+                ↻ Replay your birthday story
+            </button>
+
+        </div>
+
+        <button class="back" data-go="secret">
+            ← Go back
+        </button>
+
+    </section>
+
+    <footer class="footer">
+        A little thought · A little magic
+    </footer>
+
+</div>
+</main>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+const pages = [
+    'welcome',
+    'cake',
+    'letter',
+    'secret',
+    'ending'
+];
+
+let candleBlown = false;
+let letterOpened = false;
+let secretOpened = false;
+let envelopeTimer = null;
+
+/* Navigation with separate URL pages */
+
+function goTo(page) {
+    if (!pages.includes(page)) return;
+
+    if (location.hash === '#' + page) {
+        renderPage();
+    } else {
+        location.hash = page;
+    }
+}
+
+function renderPage() {
+    let page = location.hash.slice(1);
+
+    if (!pages.includes(page)) {
+        page = 'welcome';
+
+        history.replaceState(
+            null, '', '#welcome'
+        );
+    }
+
+    const index = pages.indexOf(page);
+
+    pages.forEach(name => {
+        $(name).hidden = name !== page;
+    });
+
+    $('counter').textContent =
+        String(index + 1).padStart(2, '0') + ' / 05';
+
+    document.querySelectorAll('#progress span')
+        .forEach((bar, i) => {
+            bar.classList.toggle('active', i <= index);
+        });
+
+    fitScreen();
+
+    if (page === 'ending') {
+        celebrate(100);
+    }
+}
+
+document.querySelectorAll('[data-go]')
+    .forEach(button => {
+        button.addEventListener('click', () => {
+            goTo(button.dataset.go);
+        });
+    });
+
+window.addEventListener('hashchange', renderPage);
+
+/* Keep every page inside the screen */
+
+function fitScreen() {
+    const experience = $('experience');
+    const viewport = $('viewport');
+
+    experience.style.transform = 'scale(1)';
+
+    const availableWidth = viewport.clientWidth - 32;
+    const availableHeight = viewport.clientHeight - 32;
+
+    const scale = Math.min(
+        1,
+        availableWidth / experience.offsetWidth,
+        availableHeight / experience.offsetHeight
+    );
+
+    experience.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener('resize', fitScreen);
+
+if ('ResizeObserver' in window) {
+    new ResizeObserver(fitScreen)
+        .observe($('experience'));
+}
+
+if (document.fonts) {
+    document.fonts.ready.then(fitScreen);
+}
+
+/* Create animated stars */
+
+if (!reducedMotion) {
+    for (let i = 0; i < 85; i++) {
+        const star = document.createElement('span');
+        const size = 1 + Math.random() * 2.5;
+
+        star.className = 'star';
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDuration =
+            2 + Math.random() * 5 + 's';
+        star.style.animationDelay =
+            -Math.random() * 8 + 's';
+
+        $('sky').appendChild(star);
+    }
+}
+
+/* Blow out birthday candle */
+
+$('wishButton').addEventListener('click', () => {
+    if (candleBlown) return;
+
+    candleBlown = true;
+
+    $('flame').classList.add('out');
+
+    $('wishStatus').textContent =
+        'I hope your little wish comes true. ♡';
+
+    $('wishButton').textContent = 'Wish made! ✦';
+    $('wishButton').disabled = true;
+    $('cakeContinue').hidden = false;
+
+    celebrate(160);
+    fitScreen();
+});
+
+/* Open animated envelope */
+
+$('envelope').addEventListener('click', () => {
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    $('envelope').classList.add('open');
+    $('envelope').setAttribute('aria-expanded', 'true');
+    $('envelope').disabled = true;
+
+    envelopeTimer = setTimeout(() => {
+
+        $('envelopeView').hidden = true;
+        $('letterContent').hidden = false;
+        $('letterContinue').hidden = false;
+
+        envelopeTimer = null;
+
+        celebrate(45);
+        fitScreen();
+
+    }, reducedMotion ? 0 : 950);
+});
+
+/* Reveal hidden birthday message */
+
+$('starButton').addEventListener('click', () => {
+    if (secretOpened) return;
+
+    secretOpened = true;
+
+    $('starButton').setAttribute(
+        'aria-expanded', 'true'
+    );
+
+    $('starButton').hidden = true;
+    $('starHint').hidden = true;
+    $('secretMessage').hidden = false;
+    $('secretContinue').hidden = false;
+
+    celebrate(90);
+    fitScreen();
+});
+
+/* Celebrate button */
+
+$('celebrateButton').addEventListener('click', () => {
+    celebrate(180);
+});
+
+/* Replay everything */
+
+$('replayButton').addEventListener('click', () => {
+
+    clearTimeout(envelopeTimer);
+    envelopeTimer = null;
+
+    candleBlown = false;
+    letterOpened = false;
+    secretOpened = false;
+
+    $('flame').classList.remove('out');
+
+    $('wishStatus').textContent =
+        "Whenever you're ready...";
+
+    $('wishButton').disabled = false;
+    $('wishButton').textContent =
+        'Blow out the candle ✦';
+
+    $('cakeContinue').hidden = true;
+
+    $('envelope').classList.remove('open');
+    $('envelope').disabled = false;
+
+    $('envelope').setAttribute(
+        'aria-expanded', 'false'
+    );
+
+    $('envelopeView').hidden = false;
+    $('letterContent').hidden = true;
+    $('letterContinue').hidden = true;
+
+    $('starButton').hidden = false;
+    $('starButton').setAttribute(
+        'aria-expanded', 'false'
+    );
+
+    $('starHint').hidden = false;
+    $('secretMessage').hidden = true;
+    $('secretContinue').hidden = true;
+
+    pieces = [];
+
+    goTo('welcome');
+});
+
+/* Purple confetti animation */
+
+const canvas = $('confetti');
+const ctx = canvas.getContext('2d');
+
+let pieces = [];
+let animating = false;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+
+window.addEventListener('resize', resizeCanvas);
+
+function celebrate(amount = 100) {
+
+    if (reducedMotion || !ctx) return;
+
+    const colors = [
+        '#c6a0ff',
+        '#9567db',
+        '#e6d0ff',
+        '#f4c5ef',
+        '#7550ad',
+        '#ffffff',
+        '#f6d69c'
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        pieces.push({
+            x: canvas.width * Math.random(),
+            y: -Math.random() * canvas.height * .8,
+            size: 3 + Math.random() * 7,
+            speed: 2 + Math.random() * 4,
+            drift: Math.random() * 2 - 1,
+            rotation: Math.random() * Math.PI * 2,
+            spin: Math.random() * .12 - .06,
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ],
+            type: Math.random() > .7 ? 'star' : 'square'
+        });
+
+    }
+
+    if (pieces.length > 500) {
+        pieces = pieces.slice(-500);
+    }
+
+    if (!animating) {
+        animating = true;
+        animateConfetti();
+    }
+
+}
+
+function drawStar(size) {
+
+    ctx.beginPath();
+
+    for (let i = 0; i < 8; i++) {
+
+        const angle = i * Math.PI / 4;
+        const radius = i % 2 === 0
+            ? size
+            : size * .3;
+
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+
+    }
+
+    ctx.closePath();
+    ctx.fill();
+}
+
+function animateConfetti() {
+
+    ctx.clearRect(
+        0, 0, canvas.width, canvas.height
+    );
+
+    pieces.forEach(p => {
+
+        p.y += p.speed;
+        p.x += p.drift;
+        p.rotation += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+
+        if (p.type === 'star') {
+            drawStar(p.size * .7);
+        } else {
+            ctx.fillRect(
+                -p.size / 2,
+                -p.size / 2,
+                p.size,
+                p.size * .6
+            );
+        }
+
+        ctx.restore();
+
+    });
+
+    pieces = pieces.filter(
+        p => p.y < canvas.height + 30
+    );
+
+    if (pieces.length) {
+        requestAnimationFrame(animateConfetti);
+    } else {
+        animating = false;
+
+        ctx.clearRect(
+            0, 0, canvas.width, canvas.height
+        );
+    }
+
+}
+
+/* Initialize the website */
+
+renderPage();
+
+</script>
+
+</body>
+</html>
