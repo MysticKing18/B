@@ -7,15 +7,13 @@
 <title>A Little Birthday Wish ✦</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
 :root {
     --background: #100b1b;
-    --card: #21152f;
     --purple: #b394eb;
     --light: #eadcff;
     --muted: #b4a5c8;
-    --border: #ffffff15;
+    --border: rgba(255, 255, 255, .09);
+    --fit: 1;
 }
 
 * {
@@ -24,20 +22,32 @@
     padding: 0;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
+    max-width: 100%;
     overflow: hidden;
     overscroll-behavior: none;
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
+    position: fixed;
+    inset: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
     color: var(--light);
     background:
-        radial-gradient(ellipse at 15% 10%, #362050, transparent 50%),
-        radial-gradient(ellipse at 85% 90%, #2b194b, transparent 50%),
-        var(--background);
+        radial-gradient(
+            ellipse at 10% 10%,
+            #362050,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 90% 90%,
+            #2b194b,
+            transparent 50%
+        ),
+        #100b1b;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -54,7 +64,7 @@ button:focus-visible {
 
 button:disabled {
     cursor: default;
-    opacity: .65;
+    opacity: .55;
 }
 
 [hidden] {
@@ -66,8 +76,9 @@ button:disabled {
 .sky {
     position: fixed;
     inset: 0;
-    pointer-events: none;
     overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .star {
@@ -79,17 +90,52 @@ button:disabled {
 }
 
 @keyframes twinkle {
-    0%, 100% { opacity: .15; }
-    50% { opacity: .9; }
+    0%, 100% {
+        opacity: .15;
+    }
+
+    50% {
+        opacity: .95;
+    }
+}
+
+.orb {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    filter: blur(85px);
+    background: #9d6ee425;
+    animation: drift 12s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    top: -80px;
+    left: -70px;
+}
+
+.orb.two {
+    right: -80px;
+    bottom: -90px;
+    animation-delay: -6s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(55px, 40px);
+    }
 }
 
 .shooting-star {
     position: absolute;
-    width: 120px;
+    width: 100px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #eadcff);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #eadcff
+    );
     opacity: 0;
-    transform: rotate(-35deg);
     animation: shooting 9s linear infinite;
 }
 
@@ -99,119 +145,107 @@ button:disabled {
         transform: translate(0, 0) rotate(-35deg);
     }
 
-    70% { opacity: 1; }
+    70% {
+        opacity: 1;
+    }
 
     85%, 100% {
         opacity: 0;
-        transform: translate(-450px, 300px) rotate(-35deg);
+        transform: translate(-300px, 200px) rotate(-35deg);
     }
 }
 
-.orb {
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    filter: blur(90px);
-    background: #9d6ee425;
-    animation: drift 12s ease-in-out infinite alternate;
-}
-
-.orb.one {
-    top: -100px;
-    left: -80px;
-}
-
-.orb.two {
-    bottom: -100px;
-    right: -80px;
-    animation-delay: -6s;
-}
-
-@keyframes drift {
-    to {
-        transform: translate(70px, 50px);
-    }
-}
-
-/* Responsive viewport */
+/* Mobile browser viewport and centered layout */
 
 #viewport {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding:
-        max(16px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
     overflow: hidden;
+    z-index: 1;
+}
+
+#frame {
+    position: absolute;
+    inset: 14px;
+
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: max(14px, env(safe-area-inset-left));
 }
 
 #experience {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
     width: 100%;
-    max-width: 480px;
-    flex-shrink: 0;
+    max-width: 460px;
+
+    transform:
+        translate(-50%, -50%)
+        scale(var(--fit));
+
     transform-origin: center center;
 }
 
 .shell {
     position: relative;
     width: 100%;
-    padding: clamp(18px, 4vw, 30px);
+    min-width: 0;
+    padding: 24px;
     border: 1px solid var(--border);
     border-radius: 28px;
+
     background: linear-gradient(
         145deg,
-        #261936ed,
-        #181020f5
+        rgba(38, 25, 54, .97),
+        rgba(24, 16, 32, .97)
     );
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+
     box-shadow:
-        0 25px 100px #00000050,
-        0 0 60px #a47be215;
+        0 20px 70px rgba(0, 0, 0, .3),
+        0 0 50px rgba(164, 123, 226, .08);
 }
 
-/* Header and progress */
+/* Header */
 
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     margin-bottom: 14px;
 }
 
 .brand {
-    color: #cab0ed;
     font-size: 10px;
     letter-spacing: 2px;
+    color: #cab0ed;
     text-transform: uppercase;
 }
 
 .counter {
-    font-size: 12px;
     color: var(--muted);
+    font-size: 11px;
     white-space: nowrap;
 }
 
 .progress {
     display: flex;
     gap: 6px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .progress span {
     flex: 1;
-    height: 4px;
+    height: 3px;
     border-radius: 20px;
-    background: #ffffff10;
+    background: #ffffff12;
     transition: background .3s;
 }
 
@@ -220,11 +254,12 @@ button:disabled {
     box-shadow: 0 0 10px #bb95f155;
 }
 
-/* Page layouts */
+/* Individual pages */
 
 .page {
     text-align: center;
-    animation: enter .5s ease both;
+    min-width: 0;
+    animation: appear .5s ease both;
 }
 
 .page-layout {
@@ -234,20 +269,16 @@ button:disabled {
     justify-content: center;
 }
 
-.visual {
-    width: 100%;
-    min-width: 0;
-}
-
+.visual,
 .content {
     width: 100%;
     min-width: 0;
 }
 
-@keyframes enter {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
     }
 
     to {
@@ -258,44 +289,51 @@ button:disabled {
 
 .eyebrow {
     display: block;
+    margin-bottom: 12px;
     color: #b79bdc;
     font-size: 10px;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 10px;
 }
 
-h1, h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 500;
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
     line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 h1 {
-    font-size: clamp(38px, 10vw, 60px);
-    background: linear-gradient(135deg, #fff0ff, #b591ed);
+    font-size: 52px;
+    color: #e2cdfd;
+    background: linear-gradient(
+        135deg,
+        #fff0ff,
+        #b591ed
+    );
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
 h2 {
-    font-size: clamp(27px, 6vw, 38px);
+    font-size: 32px;
 }
 
 .description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.75;
     max-width: 400px;
     margin: 14px auto;
-    font-weight: 400;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
 }
 
 .small {
+    color: #ac97c2;
     font-size: 11px;
     line-height: 1.6;
-    color: #b4a0c9;
     margin-top: 12px;
 }
 
@@ -304,28 +342,30 @@ h2 {
     justify-content: center;
     align-items: center;
     gap: 12px;
+    color: #b496dc;
     margin: 18px 0;
     font-size: 13px;
-    color: #b496dc;
 }
 
 .divider::before,
 .divider::after {
     content: "";
-    width: 45px;
+    width: 40px;
     height: 1px;
     background: #c3a0e540;
 }
 
-/* Functional buttons */
+/* Buttons */
 
 .primary,
 .secondary {
+    display: block;
     width: 100%;
     min-height: 46px;
-    padding: 13px 16px;
-    border-radius: 14px;
-    font-size: 14px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.4;
     transition:
         transform .2s,
         background .2s,
@@ -333,10 +373,14 @@ h2 {
 }
 
 .primary {
-    color: white;
-    font-weight: 500;
     border: 1px solid #d5b8ff35;
-    background: linear-gradient(120deg, #a17cdb, #8054be);
+    background: linear-gradient(
+        120deg,
+        #a17cdb,
+        #8054be
+    );
+    color: white;
+    font-weight: 600;
     box-shadow: 0 6px 24px #9364dc30;
 }
 
@@ -348,34 +392,34 @@ h2 {
 
 @media (hover: hover) {
     .primary:hover:not(:disabled) {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px #a97aef50;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px #a97aef50;
     }
 
-    .secondary:hover {
+    .secondary:hover:not(:disabled) {
         background: #a77adb25;
     }
 }
 
-.primary:active,
-.secondary:active {
+.primary:active:not(:disabled),
+.secondary:active:not(:disabled) {
     transform: scale(.97);
 }
 
 .actions {
     display: grid;
-    gap: 10px;
-    margin-top: 18px;
+    gap: 9px;
+    margin-top: 16px;
 }
 
 .back {
     min-height: 40px;
-    border: 0;
-    background: transparent;
+    padding: 9px 16px;
+    margin-top: 6px;
+    border: none;
+    background: none;
     color: #b6a3cb;
     font-size: 12px;
-    padding: 10px 18px;
-    margin-top: 7px;
 }
 
 .back:hover {
@@ -383,24 +427,24 @@ h2 {
 }
 
 .footer {
-    text-align: center;
     padding-top: 16px;
+    text-align: center;
     color: #9583aa;
     font-size: 9px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
-/* Anime-inspired kitten */
+/* Anime-inspired kitten illustration */
 
 .illustration {
     display: block;
-    width: clamp(150px, 47vw, 230px);
+    width: 205px;
     max-width: 100%;
     height: auto;
-    margin: 0 auto 12px;
+    margin: 0 auto 14px;
     animation: floating 4s ease-in-out infinite;
-    filter: drop-shadow(0 0 25px #b68ae840);
+    filter: drop-shadow(0 0 25px #b68ae830);
 }
 
 @keyframes floating {
@@ -409,7 +453,7 @@ h2 {
     }
 
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-7px);
     }
 }
 
@@ -432,11 +476,13 @@ h2 {
 /* Birthday cake */
 
 .cake-area {
+    position: relative;
+    width: 100%;
     height: 215px;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    padding-bottom: 20px;
+    padding-bottom: 22px;
 }
 
 .cake {
@@ -448,8 +494,8 @@ h2 {
 
 .plate {
     position: absolute;
-    left: -15px;
     bottom: -10px;
+    left: -15px;
     width: 220px;
     height: 17px;
     border-radius: 50%;
@@ -462,7 +508,11 @@ h2 {
     width: 190px;
     height: 52px;
     border-radius: 12px;
-    background: linear-gradient(90deg, #7851ad, #ae86d9);
+    background: linear-gradient(
+        90deg,
+        #7851ad,
+        #ae86d9
+    );
     box-shadow: inset 0 -8px 0 #00000014;
 }
 
@@ -473,7 +523,11 @@ h2 {
     width: 160px;
     height: 45px;
     border-radius: 10px;
-    background: linear-gradient(90deg, #c6a1e1, #9d70c8);
+    background: linear-gradient(
+        90deg,
+        #c6a1e1,
+        #9d70c8
+    );
 }
 
 .cake-top {
@@ -521,6 +575,7 @@ h2 {
     width: 12px;
     height: 35px;
     border-radius: 4px;
+
     background: repeating-linear-gradient(
         45deg,
         #c9a4ec 0 5px,
@@ -535,17 +590,20 @@ h2 {
     width: 18px;
     height: 23px;
     border-radius: 50% 50% 45% 45%;
+
     background: radial-gradient(
         at bottom,
         #fffbd0,
         #ffc47c,
         #f3a15b
     );
+
     box-shadow:
         0 0 25px #ffbb6f90,
         0 0 60px #ffbb6f30;
-    transform-origin: bottom center;
+
     animation: flicker .7s infinite alternate;
+    transform-origin: bottom center;
     transition: opacity .5s;
 }
 
@@ -567,14 +625,14 @@ h2 {
 /* Animated envelope */
 
 .envelope-wrap {
-    padding: 45px 0 15px;
+    padding: 42px 0 15px;
 }
 
 .envelope {
-    display: block;
     position: relative;
+    display: block;
     width: 220px;
-    max-width: 95%;
+    max-width: 90%;
     height: 142px;
     margin: auto;
     border: none;
@@ -589,6 +647,7 @@ h2 {
     position: absolute;
     inset: 0;
     background: #8964b7;
+
     clip-path: polygon(
         0 0,
         50% 60%,
@@ -596,6 +655,7 @@ h2 {
         100% 100%,
         0 100%
     );
+
     z-index: 3;
     border-radius: 8px;
 }
@@ -629,8 +689,8 @@ h2 {
 .seal {
     position: absolute;
     z-index: 6;
-    left: calc(50% - 19px);
     top: 62px;
+    left: calc(50% - 19px);
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -656,22 +716,23 @@ h2 {
     opacity: 0;
 }
 
-/* Birthday letter */
+/* Letter */
 
 .letter {
+    max-width: 620px;
+    margin: 16px auto 0;
+    padding: 20px;
+    border-radius: 16px;
     background: #c2a2eb09;
     border: 1px solid #c2a2eb20;
-    border-radius: 16px;
-    padding: 20px;
-    margin-top: 16px;
     text-align: left;
-    animation: enter .6s both;
+    animation: appear .5s both;
 }
 
 .letter p {
-    color: #d1c1e3;
     font-size: 14px;
-    line-height: 1.65;
+    line-height: 1.7;
+    color: #d1c1e3;
     margin-bottom: 12px;
 }
 
@@ -680,20 +741,23 @@ h2 {
 }
 
 .signature {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
     color: #d4b3f6 !important;
+    font-family: Georgia, serif;
+    font-style: italic;
 }
 
 .letter-navigation {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 15px;
 }
 
 .letter-navigation button {
     flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    padding: 10px 8px;
 }
 
 .letter-count {
@@ -702,23 +766,25 @@ h2 {
     white-space: nowrap;
 }
 
-/* Secret message */
+/* Secret star */
 
 .magic-star {
-    width: 130px;
-    height: 130px;
-    margin: 20px auto;
-    border: 1px solid #c4a2ff35;
-    border-radius: 50%;
     display: grid;
     place-items: center;
+    width: 125px;
+    height: 125px;
+    margin: 20px auto;
+    border-radius: 50%;
+    border: 1px solid #c4a2ff35;
+
     background: radial-gradient(
         circle,
         #b68bf335,
         transparent 70%
     );
+
     color: #d6b7ff;
-    font-size: 72px;
+    font-size: 68px;
     text-shadow: 0 0 30px #bb92ff90;
     animation: pulse 3s infinite;
 }
@@ -734,33 +800,35 @@ h2 {
 }
 
 .secret-quote {
+    max-width: 520px;
+    margin: 18px auto;
     padding: 22px 18px;
-    margin: 18px 0;
-    border: 1px solid #c2a2eb25;
     border-radius: 16px;
+    border: 1px solid #c2a2eb25;
     background: #b391df09;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: Georgia, serif;
     font-style: italic;
     font-size: 19px;
     line-height: 1.65;
     color: #ddc8f5;
-    animation: enter .7s both;
+    animation: appear .7s both;
 }
 
 .secret-extra {
     display: block;
-    font-family: 'Outfit', sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     font-size: 13px;
     font-style: normal;
-    line-height: 1.7;
     color: #bca7d4;
+    line-height: 1.7;
 }
 
-/* Final birthday page */
+/* Ending */
 
 .final-moon {
     display: block;
-    width: clamp(130px, 40vw, 190px);
+    width: 160px;
+    max-width: 100%;
     height: auto;
     margin: 8px auto 20px;
     animation: floating 4s infinite;
@@ -771,12 +839,12 @@ h2 {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin: 16px 0;
+    gap: 7px;
+    margin: 14px 0;
 }
 
 .wish-tags span {
-    padding: 8px 12px;
+    padding: 7px 11px;
     border-radius: 30px;
     border: 1px solid #c6a4ef30;
     background: #c6a4ef09;
@@ -789,371 +857,354 @@ h2 {
 #confetti {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    overflow: hidden;
     pointer-events: none;
     z-index: 100;
 }
 
-/* Desktop and laptop layout */
+.confetti-piece {
+    position: absolute;
+    top: -30px;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
 
-@media (min-width: 768px) and (min-height: 500px) {
-    #experience {
-        max-width: 850px;
-    }
+@keyframes confettiFall {
+    to {
+        transform:
+            translate3d(var(--drift), 115vh, 0)
+            rotate(720deg);
 
-    .shell {
-        padding: 32px 40px;
-        border-radius: 32px;
+        opacity: 0;
     }
+}
 
-    .page-layout {
-        display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        align-items: center;
-        gap: 35px;
-        min-height: 340px;
-    }
+/* Desktop and tablet layout */
 
-    .illustration {
-        width: 290px;
-        max-width: 100%;
-        margin-bottom: 0;
-    }
+.wide #experience {
+    max-width: 830px;
+}
 
-    .final-moon {
-        width: 240px;
-        max-width: 100%;
-        margin-bottom: 0;
-    }
+.wide .shell {
+    padding: 30px 36px;
+    border-radius: 32px;
+}
 
-    h1 {
-        font-size: 68px;
-    }
+.wide .page-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
+    gap: 28px;
+    align-items: center;
+    min-height: 320px;
+}
 
-    h2 {
-        font-size: 38px;
-    }
+.wide .illustration {
+    width: 285px;
+    margin-bottom: 0;
+}
 
-    .description {
-        font-size: 15px;
-    }
+.wide .final-moon {
+    width: 230px;
+    margin-bottom: 0;
+}
 
-    .primary,
-    .secondary {
-        min-height: 48px;
-        font-size: 14px;
-    }
+.wide h1 {
+    font-size: 65px;
+}
 
-    .letter {
-        max-width: 620px;
-        margin: 20px auto 0;
-        padding: 25px;
-    }
+.wide h2 {
+    font-size: 38px;
+}
 
-    .letter p {
-        font-size: 15px;
-        line-height: 1.8;
-    }
+.wide .description {
+    font-size: 15px;
+}
 
-    #letter .actions,
-    #secret .actions {
-        max-width: 620px;
-        margin-left: auto;
-        margin-right: auto;
-    }
+.wide .cake-area {
+    height: 245px;
+    align-items: center;
+    padding-bottom: 0;
+}
 
-    .secret-quote {
-        max-width: 520px;
-        margin: 20px auto;
-        padding: 28px;
-        font-size: 23px;
-    }
+.wide .cake {
+    transform: scale(1.15);
+}
 
-    .envelope {
-        width: 260px;
-        height: 160px;
-    }
+.wide .letter {
+    padding: 25px;
+}
 
-    .paper {
-        height: 135px;
-    }
+.wide .letter p {
+    font-size: 15px;
+}
 
-    .seal {
-        top: 75px;
-    }
-
-    .cake-area {
-        height: 250px;
-        align-items: center;
-        padding-bottom: 0;
-    }
-
-    .cake {
-        transform: scale(1.2);
-    }
+.wide #letterPage .actions,
+.wide #secretPage .actions {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* Mobile layout */
 
-@media (max-width: 600px) {
-    .shell {
-        padding: 22px;
-    }
-
-    .header {
-        margin-bottom: 12px;
-    }
-
-    .progress {
-        margin-bottom: 18px;
-    }
-
-    .description {
-        font-size: 14px;
-        margin: 12px auto;
-    }
-
-    .illustration {
-        width: 190px;
-    }
-
-    .primary,
-    .secondary {
-        min-height: 46px;
-    }
-
-    .letter {
-        padding: 18px;
-    }
-
-    .letter p {
-        font-size: 14px;
-    }
+.mobile #experience {
+    max-width: 460px;
 }
 
-/* Smaller phones */
-
-@media (max-width: 380px) {
-    #viewport {
-        padding:
-            max(10px, env(safe-area-inset-top))
-            max(10px, env(safe-area-inset-right))
-            max(10px, env(safe-area-inset-bottom))
-            max(10px, env(safe-area-inset-left));
-    }
-
-    .shell {
-        padding: 16px;
-        border-radius: 22px;
-    }
-
-    .illustration {
-        width: 160px;
-    }
-
-    h1 {
-        font-size: 42px;
-    }
-
-    h2 {
-        font-size: 27px;
-    }
-
-    .description {
-        font-size: 13px;
-    }
-
-    .letter {
-        padding: 15px;
-    }
-
-    .letter p {
-        font-size: 13px;
-    }
-
-    .secret-quote {
-        font-size: 17px;
-    }
+.mobile .shell {
+    padding: 21px;
+    border-radius: 25px;
 }
 
-/* Short screens */
+.mobile .illustration {
+    width: 185px;
+}
 
-@media (max-height: 700px) {
-    .shell {
-        padding-top: 18px;
-        padding-bottom: 18px;
-    }
+.mobile h1 {
+    font-size: 47px;
+}
 
-    .progress {
-        margin-bottom: 15px;
-    }
+.mobile h2 {
+    font-size: 29px;
+}
 
-    .illustration {
-        width: 155px;
-    }
+.mobile .header {
+    margin-bottom: 12px;
+}
 
-    .final-moon {
-        width: 125px;
-    }
+.mobile .progress {
+    margin-bottom: 17px;
+}
 
-    .description {
-        margin: 10px auto;
-    }
+/* Small mobile devices */
 
-    .divider {
-        margin: 12px 0;
-    }
+.narrow #frame {
+    inset: 10px;
 
-    .actions {
-        margin-top: 12px;
-        gap: 8px;
-    }
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+}
 
-    .footer {
-        padding-top: 10px;
-    }
+.narrow .shell {
+    padding: 16px;
+    border-radius: 21px;
+}
 
-    .cake-area {
-        height: 195px;
-    }
+.narrow .illustration {
+    width: 155px;
+}
 
-    .cake {
-        transform: scale(.9);
-        transform-origin: bottom center;
-    }
+.narrow h1 {
+    font-size: 40px;
+}
+
+.narrow h2 {
+    font-size: 26px;
+}
+
+.narrow .brand {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.narrow .description {
+    font-size: 13px;
+}
+
+.narrow .letter {
+    padding: 15px;
+}
+
+.narrow .letter p {
+    font-size: 13px;
+}
+
+.narrow .secret-quote {
+    font-size: 17px;
+}
+
+/* Short screens and in-app browsers */
+
+.short .shell {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.short .illustration {
+    width: 145px;
+}
+
+.short .final-moon {
+    width: 120px;
+}
+
+.short .progress {
+    margin-bottom: 12px;
+}
+
+.short .description {
+    margin: 9px auto;
+}
+
+.short .divider {
+    margin: 12px 0;
+}
+
+.short .actions {
+    margin-top: 11px;
+    gap: 7px;
+}
+
+.short .footer {
+    padding-top: 10px;
+}
+
+.short .cake-area {
+    height: 180px;
+}
+
+.short .cake {
+    transform: scale(.85);
+    transform-origin: bottom center;
+}
+
+.short .magic-star {
+    width: 95px;
+    height: 95px;
+    font-size: 52px;
+    margin: 14px auto;
+}
+
+.short .envelope-wrap {
+    padding-top: 30px;
+    padding-bottom: 10px;
+}
+
+.short .letter {
+    margin-top: 12px;
+    padding: 15px;
 }
 
 /* Mobile landscape */
 
-@media (orientation: landscape) and (max-height: 500px) {
-    #experience {
-        max-width: 850px;
-    }
-
-    .shell {
-        padding: 14px 24px;
-        border-radius: 20px;
-    }
-
-    .page-layout {
-        display: grid;
-        grid-template-columns: .8fr 1.2fr;
-        gap: 22px;
-    }
-
-    .illustration {
-        width: 155px;
-        margin-bottom: 0;
-    }
-
-    .final-moon {
-        width: 135px;
-        margin-bottom: 0;
-    }
-
-    h1 {
-        font-size: 38px;
-    }
-
-    h2 {
-        font-size: 26px;
-    }
-
-    .description {
-        font-size: 12px;
-        line-height: 1.5;
-    }
-
-    .primary,
-    .secondary {
-        min-height: 38px;
-        padding: 9px 12px;
-        font-size: 12px;
-    }
-
-    .header {
-        margin-bottom: 8px;
-    }
-
-    .progress {
-        margin-bottom: 10px;
-    }
-
-    .footer {
-        padding-top: 8px;
-    }
-
-    .small {
-        margin-top: 8px;
-    }
-
-    .cake-area {
-        height: 165px;
-        padding-bottom: 8px;
-    }
-
-    .cake {
-        transform: scale(.75);
-    }
-
-    .letter {
-        padding: 14px;
-        margin-top: 10px;
-    }
-
-    .letter p {
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-
-    .envelope-wrap {
-        padding: 28px 0 5px;
-    }
-
-    .envelope {
-        width: 170px;
-        height: 105px;
-    }
-
-    .paper {
-        height: 85px;
-    }
-
-    .seal {
-        top: 45px;
-    }
-
-    .magic-star {
-        width: 85px;
-        height: 85px;
-        font-size: 46px;
-        margin: 10px auto;
-    }
-
-    .secret-quote {
-        font-size: 16px;
-        margin: 10px auto;
-        padding: 14px;
-    }
-
-    .wish-tags {
-        margin: 8px 0;
-    }
-
-    .back {
-        min-height: 30px;
-        margin-top: 3px;
-        padding: 6px 12px;
-    }
+.landscape .shell {
+    padding: 13px 22px;
+    border-radius: 20px;
 }
 
-/* Reduced motion accessibility */
+.landscape .page-layout {
+    min-height: 0;
+    gap: 22px;
+}
+
+.landscape .illustration {
+    width: 145px;
+}
+
+.landscape .final-moon {
+    width: 120px;
+}
+
+.landscape h1 {
+    font-size: 38px;
+}
+
+.landscape h2 {
+    font-size: 26px;
+}
+
+.landscape .description {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.landscape .primary,
+.landscape .secondary {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.landscape .header {
+    margin-bottom: 8px;
+}
+
+.landscape .progress {
+    margin-bottom: 10px;
+}
+
+.landscape .cake-area {
+    height: 160px;
+    padding-bottom: 10px;
+}
+
+.landscape .cake {
+    transform: scale(.75);
+}
+
+.landscape .envelope-wrap {
+    padding: 25px 0 10px;
+}
+
+.landscape .envelope {
+    width: 170px;
+    height: 105px;
+}
+
+.landscape .paper {
+    height: 85px;
+}
+
+.landscape .seal {
+    top: 45px;
+}
+
+.landscape .letter p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.landscape .secret-quote {
+    padding: 14px;
+    font-size: 16px;
+    margin: 10px auto;
+}
+
+.landscape .wish-tags {
+    margin: 8px 0;
+}
+
+.landscape .footer {
+    padding-top: 8px;
+}
+
+.landscape .back {
+    min-height: 30px;
+    padding: 6px 12px;
+    margin-top: 3px;
+}
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+    .shooting-star {
+        display: none;
+    }
+
+    .star {
+        opacity: .5;
     }
 }
 </style>
@@ -1162,6 +1213,7 @@ h2 {
 <body>
 
 <div class="sky" id="sky" aria-hidden="true">
+
     <div class="orb one"></div>
     <div class="orb two"></div>
 
@@ -1172,32 +1224,44 @@ h2 {
     <div class="shooting-star"
          style="top:45%;right:5%;animation-delay:-4s">
     </div>
+
 </div>
 
-<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="confetti" aria-hidden="true"></div>
 
 <div id="viewport">
+
+<div id="frame">
 
 <main id="experience">
 
 <div class="shell">
 
 <header class="header">
-    <span class="brand">✦ A birthday story</span>
-    <span class="counter" id="counter">01 / 05</span>
+
+    <span class="brand">
+        ✦ A birthday story
+    </span>
+
+    <span class="counter" id="counter">
+        01 / 05
+    </span>
+
 </header>
 
 <div class="progress" id="progress" aria-hidden="true">
+
     <span></span>
     <span></span>
     <span></span>
     <span></span>
     <span></span>
+
 </div>
 
 <!-- PAGE 1: WELCOME -->
 
-<section class="page" id="welcome">
+<section class="page" id="welcomePage">
 
 <div class="page-layout">
 
@@ -1206,27 +1270,48 @@ h2 {
 <svg class="illustration"
      viewBox="0 0 260 240"
      role="img"
-     aria-label="Cute kitten sitting on a purple crescent moon">
+     aria-label="Cute kitten holding a birthday gift on a purple moon">
 
     <defs>
-        <linearGradient id="moonColor" x1="0" y1="0" x2="1" y2="1">
+
+        <linearGradient id="moonGradient"
+                        x1="0" y1="0"
+                        x2="1" y2="1">
+
             <stop offset="0" stop-color="#e9d4ff"/>
+
             <stop offset="1" stop-color="#9868d5"/>
+
         </linearGradient>
+
     </defs>
 
-    <path d="M151 13 A103 103 0 1 0 232 168
+    <!-- Crescent moon -->
+
+    <path d="M151 13
+             A103 103 0 1 0 232 168
              A87 87 0 0 1 151 13Z"
-          fill="url(#moonColor)"/>
+          fill="url(#moonGradient)"/>
+
+    <!-- Stars -->
 
     <g fill="#ead9ff">
+
         <path d="M215 28l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+
         <path d="M49 26l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+
         <path d="M234 94l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+
         <circle cx="184" cy="12" r="2"/>
+
         <circle cx="34" cy="93" r="2.5"/>
+
         <circle cx="223" cy="142" r="2"/>
+
     </g>
+
+    <!-- Tail -->
 
     <path d="M173 177Q220 192 208 150"
           stroke="#e7d9f5"
@@ -1234,10 +1319,15 @@ h2 {
           fill="none"
           stroke-linecap="round"/>
 
-    <ellipse cx="133" cy="169" rx="39" ry="42"
+    <!-- Body -->
+
+    <ellipse cx="133" cy="169"
+             rx="39" ry="42"
              fill="#eee5f8"
              stroke="#8e72b2"
              stroke-width="2"/>
+
+    <!-- Ears -->
 
     <path d="M80 102L76 52Q77 45 84 49L117 76Z"
           fill="#eee5f8"
@@ -1249,23 +1339,51 @@ h2 {
           stroke="#8e72b2"
           stroke-width="2"/>
 
-    <path d="M86 76L84 58 106 76Z" fill="#c7a0dd"/>
-    <path d="M179 76L181 58 159 76Z" fill="#c7a0dd"/>
+    <path d="M86 76L84 58 106 76Z"
+          fill="#c7a0dd"/>
 
-    <ellipse cx="133" cy="113" rx="64" ry="49"
+    <path d="M179 76L181 58 159 76Z"
+          fill="#c7a0dd"/>
+
+    <!-- Head -->
+
+    <ellipse cx="133" cy="113"
+             rx="64" ry="49"
              fill="#eee5f8"
              stroke="#8e72b2"
              stroke-width="2"/>
 
+    <!-- Eyes -->
+
     <g class="eye">
-        <ellipse cx="108" cy="110" rx="10" ry="15" fill="#51366d"/>
-        <ellipse cx="158" cy="110" rx="10" ry="15" fill="#51366d"/>
-        <circle cx="105" cy="105" r="3.5" fill="#fff"/>
-        <circle cx="155" cy="105" r="3.5" fill="#fff"/>
+
+        <ellipse cx="108" cy="110"
+                 rx="10" ry="15"
+                 fill="#51366d"/>
+
+        <ellipse cx="158" cy="110"
+                 rx="10" ry="15"
+                 fill="#51366d"/>
+
+        <circle cx="105" cy="105"
+                r="3.5" fill="#ffffff"/>
+
+        <circle cx="155" cy="105"
+                r="3.5" fill="#ffffff"/>
+
     </g>
 
-    <ellipse cx="91" cy="129" rx="11" ry="5" fill="#d6a2d6"/>
-    <ellipse cx="175" cy="129" rx="11" ry="5" fill="#d6a2d6"/>
+    <!-- Blush -->
+
+    <ellipse cx="91" cy="129"
+             rx="11" ry="5"
+             fill="#d6a2d6"/>
+
+    <ellipse cx="175" cy="129"
+             rx="11" ry="5"
+             fill="#d6a2d6"/>
+
+    <!-- Mouth -->
 
     <path d="M129 123Q133 120 137 123L133 127Z"
           fill="#b78fc9"/>
@@ -1277,30 +1395,47 @@ h2 {
           fill="none"
           stroke-linecap="round"/>
 
+    <!-- Bow -->
+
     <path d="M122 150L103 140Q97 153 104 163L122 155
              L162 163Q168 153 162 140L143 150Z"
           fill="#9d72d0"/>
 
-    <circle cx="133" cy="152" r="8" fill="#7952b0"/>
+    <circle cx="133" cy="152"
+            r="8"
+            fill="#7952b0"/>
 
-    <rect x="108" y="172" width="50" height="40"
-          rx="5" fill="#7953a9"/>
+    <!-- Birthday gift -->
 
-    <rect x="103" y="165" width="60" height="13"
-          rx="4" fill="#b28be0"/>
+    <rect x="108" y="172"
+          width="50" height="40"
+          rx="5"
+          fill="#7953a9"/>
 
-    <rect x="128" y="165" width="10" height="47"
+    <rect x="103" y="165"
+          width="60" height="13"
+          rx="4"
+          fill="#b28be0"/>
+
+    <rect x="128" y="165"
+          width="10" height="47"
           fill="#e8c8f8"/>
 
     <path d="M133 165C104 161 113 143 130 158
              L133 165C162 161 153 143 136 158Z"
           fill="#e8c8f8"/>
 
-    <ellipse cx="105" cy="181" rx="11" ry="9"
-             fill="#eee5f8" stroke="#8e72b2"/>
+    <!-- Paws -->
 
-    <ellipse cx="161" cy="181" rx="11" ry="9"
-             fill="#eee5f8" stroke="#8e72b2"/>
+    <ellipse cx="105" cy="181"
+             rx="11" ry="9"
+             fill="#eee5f8"
+             stroke="#8e72b2"/>
+
+    <ellipse cx="161" cy="181"
+             rx="11" ry="9"
+             fill="#eee5f8"
+             stroke="#8e72b2"/>
 
 </svg>
 
@@ -1308,9 +1443,13 @@ h2 {
 
 <div class="content">
 
-    <span class="eyebrow">A little surprise for you</span>
+    <span class="eyebrow">
+        A little surprise for you
+    </span>
 
-    <h1>Happy<br>Birthday!</h1>
+    <h1>
+        Happy<br>Birthday!
+    </h1>
 
     <p class="description">
         The stars shine a little differently tonight.
@@ -1319,8 +1458,12 @@ h2 {
 
     <div class="divider">✧</div>
 
-    <button class="primary" data-go="cake">
+    <button type="button"
+            class="primary"
+            data-go="cake">
+
         Begin your little surprise →
+
     </button>
 
     <p class="small">
@@ -1335,7 +1478,7 @@ h2 {
 
 <!-- PAGE 2: BIRTHDAY CAKE -->
 
-<section class="page" id="cake" hidden>
+<section class="page" id="cakePage" hidden>
 
 <div class="page-layout">
 
@@ -1346,18 +1489,28 @@ h2 {
         <div class="cake">
 
             <div class="plate"></div>
+
             <div class="cake-bottom"></div>
+
             <div class="cake-middle"></div>
+
             <div class="cake-top"></div>
 
             <div class="frosting">
-                <i></i><i></i><i></i><i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
             </div>
 
-            <div class="cake-stars">✧ ♡ ✧</div>
+            <div class="cake-stars">
+                ✧ ♡ ✧
+            </div>
 
             <div class="candle">
+
                 <div class="flame" id="flame"></div>
+
             </div>
 
         </div>
@@ -1377,27 +1530,42 @@ h2 {
         something you've always wished for.
     </p>
 
-    <p class="description" id="wishStatus" aria-live="polite">
+    <p class="description"
+       id="wishStatus"
+       aria-live="polite">
+
         Whenever you're ready...
+
     </p>
 
     <div class="actions">
 
-        <button class="primary" id="wishButton">
+        <button type="button"
+                class="primary"
+                id="wishButton">
+
             Blow out the candle ✦
+
         </button>
 
-        <button class="secondary"
+        <button type="button"
+                class="primary"
                 id="cakeContinue"
                 data-go="letter"
                 hidden>
+
             Continue your surprise →
+
         </button>
 
     </div>
 
-    <button class="back" data-go="welcome">
+    <button type="button"
+            class="back"
+            data-go="welcome">
+
         ← Go back
+
     </button>
 
 </div>
@@ -1406,9 +1574,9 @@ h2 {
 
 </section>
 
-<!-- PAGE 3: BIRTHDAY LETTER -->
+<!-- PAGE 3: LETTER -->
 
-<section class="page" id="letter" hidden>
+<section class="page" id="letterPage" hidden>
 
     <span class="eyebrow">Chapter 02</span>
 
@@ -1423,15 +1591,19 @@ h2 {
 
         <div class="envelope-wrap">
 
-            <button class="envelope"
+            <button type="button"
+                    class="envelope"
                     id="envelope"
                     aria-label="Open birthday letter"
                     aria-expanded="false"
                     aria-controls="letterContent">
 
                 <span class="paper">✧</span>
+
                 <span class="envelope-front"></span>
+
                 <span class="envelope-flap"></span>
+
                 <span class="seal">♡</span>
 
             </button>
@@ -1446,7 +1618,7 @@ h2 {
 
     <div class="letter" id="letterContent" hidden>
 
-        <div class="letter-sheet" id="sheet1">
+        <div id="sheet1">
 
             <p class="signature">
                 Hey, birthday girl!
@@ -1466,7 +1638,7 @@ h2 {
 
         </div>
 
-        <div class="letter-sheet" id="sheet2" hidden>
+        <div id="sheet2" hidden>
 
             <p>
                 Some people make ordinary days feel a little
@@ -1488,18 +1660,28 @@ h2 {
 
         <div class="letter-navigation">
 
-            <button class="secondary"
+            <button type="button"
+                    class="secondary"
                     id="previousSheet"
                     disabled>
+
                 ← Previous
+
             </button>
 
-            <span class="letter-count" id="letterCount">
+            <span class="letter-count"
+                  id="letterCount">
+
                 1 / 2
+
             </span>
 
-            <button class="secondary" id="nextSheet">
+            <button type="button"
+                    class="secondary"
+                    id="nextSheet">
+
                 Next →
+
             </button>
 
         </div>
@@ -1508,24 +1690,31 @@ h2 {
 
     <div class="actions">
 
-        <button class="primary"
+        <button type="button"
+                class="primary"
                 id="letterContinue"
                 data-go="secret"
                 hidden>
+
             There's one more thing →
+
         </button>
 
     </div>
 
-    <button class="back" data-go="cake">
+    <button type="button"
+            class="back"
+            data-go="cake">
+
         ← Go back
+
     </button>
 
 </section>
 
 <!-- PAGE 4: SECRET MESSAGE -->
 
-<section class="page" id="secret" hidden>
+<section class="page" id="secretPage" hidden>
 
     <span class="eyebrow">Chapter 03</span>
 
@@ -1536,19 +1725,24 @@ h2 {
         but too meaningful to leave unsaid.
     </p>
 
-    <button class="magic-star"
+    <button type="button"
+            class="magic-star"
             id="starButton"
             aria-label="Reveal secret birthday message"
             aria-expanded="false"
             aria-controls="secretMessage">
+
         ✦
+
     </button>
 
     <p class="small" id="starHint">
         Touch the star to reveal a little wish.
     </p>
 
-    <div class="secret-quote" id="secretMessage" hidden>
+    <div class="secret-quote"
+         id="secretMessage"
+         hidden>
 
         Of all the ordinary days in a year,
         I'm glad there's one dedicated to
@@ -1557,33 +1751,42 @@ h2 {
         <div class="divider">♡</div>
 
         <span class="secret-extra">
+
             I hope you receive the same happiness
             your presence brings to others,
             even when you don't notice it.
+
         </span>
 
     </div>
 
     <div class="actions">
 
-        <button class="primary"
+        <button type="button"
+                class="primary"
                 id="secretContinue"
                 data-go="ending"
                 hidden>
+
             One last birthday wish →
+
         </button>
 
     </div>
 
-    <button class="back" data-go="letter">
+    <button type="button"
+            class="back"
+            data-go="letter">
+
         ← Go back
+
     </button>
 
 </section>
 
 <!-- PAGE 5: ENDING -->
 
-<section class="page" id="ending" hidden>
+<section class="page" id="endingPage" hidden>
 
 <div class="page-layout">
 
@@ -1592,17 +1795,22 @@ h2 {
     <svg class="final-moon"
          viewBox="0 0 180 180"
          role="img"
-         aria-label="Purple crescent moon surrounded by glowing stars">
+         aria-label="Purple crescent moon surrounded by stars">
 
-        <circle cx="90" cy="90" r="80"
+        <circle cx="90"
+                cy="90"
+                r="80"
                 fill="#a47be20b"
                 stroke="#b797e525"/>
 
-        <circle cx="90" cy="90" r="68"
+        <circle cx="90"
+                cy="90"
+                r="68"
                 fill="none"
                 stroke="#b797e515"/>
 
-        <path d="M105 28 A62 62 0 1 0 143 133
+        <path d="M105 28
+                 A62 62 0 1 0 143 133
                  A56 56 0 0 1 105 28Z"
               fill="#c6a6f0"/>
 
@@ -1612,11 +1820,12 @@ h2 {
 
             <path d="M154 90l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
 
-            <path d="M117 83C104 70 96 88 117 101
-                     C138 88 130 70 117 83Z"/>
+            <path d="M117 83C104 70 96 88 117 101C138 88 130 70 117 83Z"/>
 
             <circle cx="39" cy="31" r="2"/>
+
             <circle cx="145" cy="25" r="2"/>
+
             <circle cx="34" cy="143" r="2"/>
 
         </g>
@@ -1627,7 +1836,9 @@ h2 {
 
 <div class="content">
 
-    <span class="eyebrow">The final chapter</span>
+    <span class="eyebrow">
+        The final chapter
+    </span>
 
     <h2>
         Here's to another<br>
@@ -1641,16 +1852,24 @@ h2 {
     </p>
 
     <div class="wish-tags">
+
         <span>✦ Happiness</span>
+
         <span>☾ Peace</span>
+
         <span>♡ Good health</span>
+
         <span>✧ New memories</span>
+
     </div>
 
     <div class="divider">♡</div>
 
-    <p class="signature" style="font-size:18px">
+    <p class="signature"
+       style="font-size:18px">
+
         Happy Birthday, once again.
+
     </p>
 
     <p class="small">
@@ -1659,18 +1878,30 @@ h2 {
 
     <div class="actions">
 
-        <button class="primary" id="celebrateButton">
+        <button type="button"
+                class="primary"
+                id="celebrateButton">
+
             Celebrate again ✨
+
         </button>
 
-        <button class="secondary" id="replayButton">
+        <button type="button"
+                class="secondary"
+                id="replayButton">
+
             ↻ Replay your birthday story
+
         </button>
 
     </div>
 
-    <button class="back" data-go="secret">
+    <button type="button"
+            class="back"
+            data-go="secret">
+
         ← Go back
+
     </button>
 
 </div>
@@ -1680,7 +1911,9 @@ h2 {
 </section>
 
 <footer class="footer">
+
     A little thought · A little magic
+
 </footer>
 
 </div>
@@ -1689,51 +1922,137 @@ h2 {
 
 </div>
 
+</div>
+
 <script>
+
+"use strict";
 
 const $ = id => document.getElementById(id);
 
 const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
+    "(prefers-reduced-motion: reduce)"
 ).matches;
 
 const pages = [
-    'welcome',
-    'cake',
-    'letter',
-    'secret',
-    'ending'
+    "welcome",
+    "cake",
+    "letter",
+    "secret",
+    "ending"
 ];
+
+const pageElements = {
+    welcome: $("welcomePage"),
+    cake: $("cakePage"),
+    letter: $("letterPage"),
+    secret: $("secretPage"),
+    ending: $("endingPage")
+};
+
+let currentPage = "welcome";
+let currentSheet = 1;
 
 let candleBlown = false;
 let letterOpened = false;
 let secretOpened = false;
+
 let envelopeTimer = null;
-let currentSheet = 1;
-let fitFrame = null;
+let resizeFrame = null;
 
-/* Responsive screen fitting */
+/*
+    Responsive viewport handling.
 
-function fitScreen() {
+    Uses the actual available browser viewport,
+    including mobile in-app browsers.
 
-    const experience = $('experience');
-    const viewport = $('viewport');
-    const styles = getComputedStyle(viewport);
+    Absolute centering avoids flexbox positioning
+    and horizontal overflow problems.
 
-    const availableWidth =
-        viewport.clientWidth -
-        parseFloat(styles.paddingLeft) -
-        parseFloat(styles.paddingRight);
+    Messenger-specific live browser testing
+    has not been performed.
+*/
 
-    const availableHeight =
-        viewport.clientHeight -
-        parseFloat(styles.paddingTop) -
-        parseFloat(styles.paddingBottom);
+function updateViewport() {
+
+    const viewport = $("viewport");
+    const frame = $("frame");
+    const experience = $("experience");
+
+    const root = document.documentElement;
+
+    let width =
+        root.clientWidth || window.innerWidth;
+
+    let height =
+        window.innerHeight || root.clientHeight;
+
+    let left = 0;
+    let top = 0;
+
+    const visual = window.visualViewport;
+
+    if (visual && Math.abs(visual.scale - 1) < .05) {
+
+        if (visual.width > 0) {
+            width = Math.min(width, visual.width);
+        }
+
+        if (visual.height > 0) {
+            height = Math.min(height, visual.height);
+        }
+
+        left = visual.offsetLeft || 0;
+        top = visual.offsetTop || 0;
+
+    }
+
+    width = Math.max(1, Math.floor(width));
+    height = Math.max(1, Math.floor(height));
+
+    viewport.style.width = width + "px";
+    viewport.style.height = height + "px";
+
+    viewport.style.left = left + "px";
+    viewport.style.top = top + "px";
+
+    const wide =
+        width >= 700 ||
+        (width >= 600 && width > height);
+
+    viewport.classList.toggle("wide", wide);
+
+    viewport.classList.toggle("mobile", !wide);
+
+    viewport.classList.toggle(
+        "narrow",
+        width <= 380
+    );
+
+    viewport.classList.toggle(
+        "short",
+        height <= 700
+    );
+
+    viewport.classList.toggle(
+        "landscape",
+        wide && height <= 500
+    );
+
+    const availableWidth = frame.clientWidth;
+    const availableHeight = frame.clientHeight;
 
     const contentWidth = experience.offsetWidth;
     const contentHeight = experience.offsetHeight;
 
-    if (!contentWidth || !contentHeight) return;
+    if (
+        availableWidth <= 0 ||
+        availableHeight <= 0 ||
+        contentWidth <= 0 ||
+        contentHeight <= 0
+    ) {
+        return;
+    }
 
     const scale = Math.min(
         1,
@@ -1741,114 +2060,224 @@ function fitScreen() {
         availableHeight / contentHeight
     );
 
-    experience.style.transform = `scale(${scale})`;
+    experience.style.setProperty(
+        "--fit",
+        String(scale)
+    );
 
 }
 
-function scheduleFit() {
+/* Prevent unnecessary repeated resize calculations */
 
-    if (fitFrame !== null) {
-        cancelAnimationFrame(fitFrame);
+function scheduleViewportUpdate() {
+
+    if (resizeFrame !== null) {
+        cancelAnimationFrame(resizeFrame);
     }
 
-    fitFrame = requestAnimationFrame(() => {
-        fitScreen();
-        fitFrame = null;
+    resizeFrame = requestAnimationFrame(() => {
+
+        resizeFrame = null;
+
+        updateViewport();
+
     });
 
 }
 
-window.addEventListener('resize', scheduleFit);
+window.addEventListener(
+    "resize",
+    scheduleViewportUpdate
+);
 
-window.addEventListener('orientationchange', scheduleFit);
+window.addEventListener(
+    "orientationchange",
+    scheduleViewportUpdate
+);
+
+window.addEventListener(
+    "pageshow",
+    scheduleViewportUpdate
+);
 
 if (window.visualViewport) {
+
     window.visualViewport.addEventListener(
-        'resize',
-        scheduleFit
+        "resize",
+        scheduleViewportUpdate
     );
-}
 
-if ('ResizeObserver' in window) {
-
-    const observer = new ResizeObserver(scheduleFit);
-
-    observer.observe($('experience'));
-    observer.observe($('viewport'));
+    window.visualViewport.addEventListener(
+        "scroll",
+        scheduleViewportUpdate
+    );
 
 }
 
-if (document.fonts) {
-    document.fonts.ready.then(scheduleFit);
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(
+        scheduleViewportUpdate
+    );
+
+    observer.observe($("experience"));
+
+    observer.observe($("frame"));
+
 }
 
-/* Navigation */
+/* Animated background stars */
 
-function goTo(page) {
+function createStars() {
 
-    if (!pages.includes(page)) return;
+    const sky = $("sky");
 
-    if (location.hash === '#' + page) {
-        renderPage();
-    } else {
-        location.hash = page;
+    const amount =
+        window.innerWidth <= 600 ? 40 : 85;
+
+    for (let i = 0; i < amount; i++) {
+
+        const star = document.createElement("span");
+
+        const size =
+            1 + Math.random() * 2.5;
+
+        star.className = "star";
+
+        star.style.width = size + "px";
+
+        star.style.height = size + "px";
+
+        star.style.left =
+            Math.random() * 100 + "%";
+
+        star.style.top =
+            Math.random() * 100 + "%";
+
+        star.style.animationDuration =
+            2 + Math.random() * 5 + "s";
+
+        star.style.animationDelay =
+            -Math.random() * 8 + "s";
+
+        sky.appendChild(star);
+
     }
 
 }
 
-function renderPage() {
+/*
+    Page navigation.
 
-    let page = location.hash.slice(1);
+    History API updates the URL without triggering
+    the browser's automatic anchor scrolling.
+
+    Page element IDs intentionally differ from
+    the URL hashes.
+*/
+
+function renderPage(page) {
 
     if (!pages.includes(page)) {
-
-        page = 'welcome';
-
-        history.replaceState(
-            null,
-            '',
-            '#welcome'
-        );
-
+        page = "welcome";
     }
 
-    const index = pages.indexOf(page);
+    const previousPage = currentPage;
+
+    currentPage = page;
 
     pages.forEach(name => {
 
-        $(name).hidden = name !== page;
+        pageElements[name].hidden =
+            name !== page;
 
     });
 
-    $('counter').textContent =
-        String(index + 1).padStart(2, '0') +
-        ' / ' +
-        String(pages.length).padStart(2, '0');
+    const index = pages.indexOf(page);
 
-    document.querySelectorAll('#progress span')
+    $("counter").textContent =
+        String(index + 1).padStart(2, "0") +
+        " / " +
+        String(pages.length).padStart(2, "0");
+
+    document.querySelectorAll("#progress span")
         .forEach((bar, i) => {
 
             bar.classList.toggle(
-                'active',
+                "active",
                 i <= index
             );
 
         });
 
-    document.title = 'A Little Birthday Wish ✦';
+    updateViewport();
 
-    scheduleFit();
+    scheduleViewportUpdate();
 
-    if (page === 'ending') {
+    if (
+        page === "ending" &&
+        previousPage !== "ending"
+    ) {
+
         celebrate(100);
+
     }
 
 }
 
-document.querySelectorAll('[data-go]')
+function goTo(page) {
+
+    if (!pages.includes(page)) return;
+
+    if (currentPage !== page) {
+
+        try {
+
+            history.pushState(
+                { page: page },
+                "",
+                "#" + page
+            );
+
+        } catch (error) {
+
+            location.hash = page;
+
+        }
+
+    }
+
+    renderPage(page);
+
+}
+
+function readLocation() {
+
+    const requestedPage =
+        location.hash.slice(1);
+
+    return pages.includes(requestedPage)
+        ? requestedPage
+        : "welcome";
+
+}
+
+window.addEventListener("popstate", () => {
+
+    renderPage(readLocation());
+
+});
+
+window.addEventListener("hashchange", () => {
+
+    renderPage(readLocation());
+
+});
+
+document.querySelectorAll("[data-go]")
     .forEach(button => {
 
-        button.addEventListener('click', () => {
+        button.addEventListener("click", () => {
 
             goTo(button.dataset.go);
 
@@ -1856,66 +2285,30 @@ document.querySelectorAll('[data-go]')
 
     });
 
-window.addEventListener(
-    'hashchange',
-    renderPage
-);
-
-/* Animated background stars */
-
-const starAmount = window.innerWidth < 600 ? 45 : 85;
-
-for (let i = 0; i < starAmount; i++) {
-
-    const star = document.createElement('span');
-
-    const size = 1 + Math.random() * 2.5;
-
-    star.className = 'star';
-
-    star.style.width = size + 'px';
-    star.style.height = size + 'px';
-
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-
-    star.style.animationDuration =
-        2 + Math.random() * 5 + 's';
-
-    star.style.animationDelay =
-        -Math.random() * 8 + 's';
-
-    $('sky').appendChild(star);
-
-}
-
 /* Birthday candle */
 
-$('wishButton').addEventListener('click', () => {
+$("wishButton").addEventListener("click", () => {
 
     if (candleBlown) return;
 
     candleBlown = true;
 
-    $('flame').classList.add('out');
+    $("flame").classList.add("out");
 
-    $('wishStatus').textContent =
-        'I hope your little wish comes true. ♡';
+    $("wishStatus").textContent =
+        "I hope your little wish comes true. ♡";
 
-    $('wishButton').textContent =
-        'Wish made! ✦';
+    $("wishButton").hidden = true;
 
-    $('wishButton').disabled = true;
+    $("cakeContinue").hidden = false;
 
-    $('cakeContinue').hidden = false;
+    celebrate(120);
 
-    celebrate(160);
-
-    scheduleFit();
+    updateViewport();
 
 });
 
-/* Letter pagination */
+/* Letter page navigation */
 
 function showSheet(number) {
 
@@ -1924,401 +2317,323 @@ function showSheet(number) {
         Math.min(2, number)
     );
 
-    $('sheet1').hidden = currentSheet !== 1;
-    $('sheet2').hidden = currentSheet !== 2;
+    $("sheet1").hidden =
+        currentSheet !== 1;
 
-    $('letterCount').textContent =
-        currentSheet + ' / 2';
+    $("sheet2").hidden =
+        currentSheet !== 2;
 
-    $('previousSheet').disabled =
+    $("letterCount").textContent =
+        currentSheet + " / 2";
+
+    $("previousSheet").disabled =
         currentSheet === 1;
 
-    $('nextSheet').disabled =
+    $("nextSheet").disabled =
         currentSheet === 2;
 
-    $('letterContinue').hidden =
-        currentSheet !== 2 || !letterOpened;
+    $("letterContinue").hidden =
+        currentSheet !== 2 ||
+        !letterOpened;
 
-    scheduleFit();
+    updateViewport();
 
 }
 
-$('previousSheet').addEventListener('click', () => {
+$("previousSheet").addEventListener("click", () => {
 
     showSheet(currentSheet - 1);
 
 });
 
-$('nextSheet').addEventListener('click', () => {
+$("nextSheet").addEventListener("click", () => {
 
     showSheet(currentSheet + 1);
 
 });
 
-/* Open animated envelope */
+/* Open the birthday envelope */
 
-$('envelope').addEventListener('click', () => {
+$("envelope").addEventListener("click", () => {
 
     if (letterOpened) return;
 
     letterOpened = true;
 
-    $('envelope').classList.add('open');
+    $("envelope").classList.add("open");
 
-    $('envelope').setAttribute(
-        'aria-expanded',
-        'true'
+    $("envelope").disabled = true;
+
+    $("envelope").setAttribute(
+        "aria-expanded",
+        "true"
     );
-
-    $('envelope').disabled = true;
 
     envelopeTimer = setTimeout(() => {
 
-        $('envelopeView').hidden = true;
+        envelopeTimer = null;
 
-        $('letterContent').hidden = false;
+        $("envelopeView").hidden = true;
+
+        $("letterContent").hidden = false;
 
         showSheet(1);
 
-        envelopeTimer = null;
+        if (currentPage === "letter") {
 
-        celebrate(45);
+            celebrate(45);
 
-        scheduleFit();
+        }
 
-    }, reducedMotion ? 0 : 950);
+        updateViewport();
+
+    }, reducedMotion ? 0 : 850);
 
 });
 
-/* Hidden message */
+/* Reveal secret message */
 
-$('starButton').addEventListener('click', () => {
+$("starButton").addEventListener("click", () => {
 
     if (secretOpened) return;
 
     secretOpened = true;
 
-    $('starButton').setAttribute(
-        'aria-expanded',
-        'true'
+    $("starButton").setAttribute(
+        "aria-expanded",
+        "true"
     );
 
-    $('starButton').hidden = true;
-    $('starHint').hidden = true;
-    $('secretMessage').hidden = false;
-    $('secretContinue').hidden = false;
+    $("starButton").hidden = true;
 
-    celebrate(90);
+    $("starHint").hidden = true;
 
-    scheduleFit();
+    $("secretMessage").hidden = false;
 
-});
+    $("secretContinue").hidden = false;
 
-/* Celebrate button */
+    celebrate(80);
 
-$('celebrateButton').addEventListener('click', () => {
-
-    celebrate(180);
+    updateViewport();
 
 });
 
-/* Replay all pages */
+/* Confetti animation */
 
-$('replayButton').addEventListener('click', () => {
+function celebrate(amount = 100) {
+
+    if (reducedMotion) return;
+
+    const container = $("confetti");
+
+    const mobile =
+        $("viewport").clientWidth <= 600;
+
+    const colors = [
+        "#c6a0ff",
+        "#9567db",
+        "#e6d0ff",
+        "#f4c5ef",
+        "#7550ad",
+        "#ffffff",
+        "#f6d69c"
+    ];
+
+    amount = Math.min(
+        amount,
+        mobile ? 75 : 130
+    );
+
+    container.replaceChildren();
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("span");
+
+        const size =
+            4 + Math.random() * 7;
+
+        const color = colors[
+            Math.floor(
+                Math.random() * colors.length
+            )
+        ];
+
+        piece.className = "confetti-piece";
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+        piece.style.width =
+            size + "px";
+
+        piece.style.height =
+            size * .7 + "px";
+
+        piece.style.background = color;
+
+        piece.style.borderRadius =
+            Math.random() > .5 ? "50%" : "2px";
+
+        piece.style.animationDuration =
+            2.5 + Math.random() * 2 + "s";
+
+        piece.style.animationDelay =
+            Math.random() * .8 + "s";
+
+        piece.style.setProperty(
+            "--drift",
+            (Math.random() * 160 - 80) + "px"
+        );
+
+        if (Math.random() > .8) {
+
+            piece.style.background = "transparent";
+
+            piece.style.color = color;
+
+            piece.style.fontSize =
+                size + 5 + "px";
+
+            piece.textContent =
+                Math.random() > .5 ? "✦" : "♡";
+
+        }
+
+        piece.addEventListener(
+            "animationend",
+            () => piece.remove(),
+            { once: true }
+        );
+
+        container.appendChild(piece);
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 6000);
+
+    }
+
+}
+
+/* Celebrate again */
+
+$("celebrateButton").addEventListener("click", () => {
+
+    celebrate(130);
+
+});
+
+/* Replay the entire birthday experience */
+
+$("replayButton").addEventListener("click", () => {
 
     clearTimeout(envelopeTimer);
 
     envelopeTimer = null;
 
     candleBlown = false;
+
     letterOpened = false;
+
     secretOpened = false;
 
-    $('flame').classList.remove('out');
+    currentSheet = 1;
 
-    $('wishStatus').textContent =
+    /* Reset cake */
+
+    $("flame").classList.remove("out");
+
+    $("wishStatus").textContent =
         "Whenever you're ready...";
 
-    $('wishButton').disabled = false;
+    $("wishButton").hidden = false;
 
-    $('wishButton').textContent =
-        'Blow out the candle ✦';
+    $("cakeContinue").hidden = true;
 
-    $('cakeContinue').hidden = true;
+    /* Reset envelope */
 
-    $('envelope').classList.remove('open');
+    $("envelope").classList.remove("open");
 
-    $('envelope').disabled = false;
+    $("envelope").disabled = false;
 
-    $('envelope').setAttribute(
-        'aria-expanded',
-        'false'
+    $("envelope").setAttribute(
+        "aria-expanded",
+        "false"
     );
 
-    $('envelopeView').hidden = false;
-    $('letterContent').hidden = true;
+    $("envelopeView").hidden = false;
 
-    showSheet(1);
+    $("letterContent").hidden = true;
 
-    $('letterContinue').hidden = true;
+    $("letterContinue").hidden = true;
 
-    $('starButton').hidden = false;
+    $("sheet1").hidden = false;
 
-    $('starButton').setAttribute(
-        'aria-expanded',
-        'false'
+    $("sheet2").hidden = true;
+
+    $("previousSheet").disabled = true;
+
+    $("nextSheet").disabled = false;
+
+    $("letterCount").textContent = "1 / 2";
+
+    /* Reset secret */
+
+    $("starButton").hidden = false;
+
+    $("starButton").setAttribute(
+        "aria-expanded",
+        "false"
     );
 
-    $('starHint').hidden = false;
-    $('secretMessage').hidden = true;
-    $('secretContinue').hidden = true;
+    $("starHint").hidden = false;
 
-    pieces = [];
+    $("secretMessage").hidden = true;
 
-    goTo('welcome');
+    $("secretContinue").hidden = true;
 
-});
+    /* Remove confetti */
 
-/* Confetti canvas */
+    $("confetti").replaceChildren();
 
-const canvas = $('confetti');
-const ctx = canvas.getContext('2d');
-
-let pieces = [];
-let animating = false;
-
-let canvasWidth = window.innerWidth;
-let canvasHeight = window.innerHeight;
-
-function resizeCanvas() {
-
-    const ratio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
-
-    canvasWidth = window.innerWidth;
-    canvasHeight = window.innerHeight;
-
-    canvas.width = Math.round(
-        canvasWidth * ratio
-    );
-
-    canvas.height = Math.round(
-        canvasHeight * ratio
-    );
-
-    if (ctx) {
-
-        ctx.setTransform(
-            ratio,
-            0,
-            0,
-            ratio,
-            0,
-            0
-        );
-
-    }
-
-}
-
-resizeCanvas();
-
-window.addEventListener(
-    'resize',
-    resizeCanvas
-);
-
-/* Confetti celebration */
-
-function celebrate(amount = 100) {
-
-    if (reducedMotion || !ctx) return;
-
-    if (window.innerWidth < 600) {
-
-        amount = Math.min(amount, 100);
-
-    }
-
-    const colors = [
-        '#c6a0ff',
-        '#9567db',
-        '#e6d0ff',
-        '#f4c5ef',
-        '#7550ad',
-        '#ffffff',
-        '#f6d69c'
-    ];
-
-    for (let i = 0; i < amount; i++) {
-
-        pieces.push({
-
-            x: canvasWidth * Math.random(),
-
-            y: -Math.random() * canvasHeight * .8,
-
-            size: 3 + Math.random() * 7,
-
-            speed: 2 + Math.random() * 4,
-
-            drift: Math.random() * 2 - 1,
-
-            rotation: Math.random() * Math.PI * 2,
-
-            spin: Math.random() * .12 - .06,
-
-            color: colors[
-                Math.floor(
-                    Math.random() * colors.length
-                )
-            ],
-
-            type: Math.random() > .7
-                ? 'star'
-                : 'square'
-
-        });
-
-    }
-
-    const limit =
-        window.innerWidth < 600 ? 250 : 500;
-
-    if (pieces.length > limit) {
-
-        pieces = pieces.slice(-limit);
-
-    }
-
-    if (!animating) {
-
-        animating = true;
-
-        animateConfetti();
-
-    }
-
-}
-
-/* Draw confetti stars */
-
-function drawStar(size) {
-
-    ctx.beginPath();
-
-    for (let i = 0; i < 8; i++) {
-
-        const angle = i * Math.PI / 4;
-
-        const radius = i % 2 === 0
-            ? size
-            : size * .3;
-
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-
-        if (i === 0) {
-
-            ctx.moveTo(x, y);
-
-        } else {
-
-            ctx.lineTo(x, y);
-
-        }
-
-    }
-
-    ctx.closePath();
-    ctx.fill();
-
-}
-
-/* Animate confetti */
-
-function animateConfetti() {
-
-    ctx.clearRect(
-        0,
-        0,
-        canvasWidth,
-        canvasHeight
-    );
-
-    pieces.forEach(p => {
-
-        p.y += p.speed;
-        p.x += p.drift;
-        p.rotation += p.spin;
-
-        ctx.save();
-
-        ctx.translate(p.x, p.y);
-
-        ctx.rotate(p.rotation);
-
-        ctx.fillStyle = p.color;
-
-        if (p.type === 'star') {
-
-            drawStar(p.size * .7);
-
-        } else {
-
-            ctx.fillRect(
-                -p.size / 2,
-                -p.size / 2,
-                p.size,
-                p.size * .6
-            );
-
-        }
-
-        ctx.restore();
-
-    });
-
-    pieces = pieces.filter(
-        p => p.y < canvasHeight + 30
-    );
-
-    if (pieces.length) {
-
-        requestAnimationFrame(
-            animateConfetti
-        );
-
-    } else {
-
-        animating = false;
-
-        ctx.clearRect(
-            0,
-            0,
-            canvasWidth,
-            canvasHeight
-        );
-
-    }
-
-}
-
-/* Prevent unnecessary page scrolling */
-
-window.addEventListener('hashchange', () => {
-
-    window.scrollTo(0, 0);
+    goTo("welcome");
 
 });
 
 /* Initialize website */
 
-renderPage();
+function initialize() {
 
-scheduleFit();
+    createStars();
+
+    const initialPage = readLocation();
+
+    try {
+
+        history.replaceState(
+            { page: initialPage },
+            "",
+            "#" + initialPage
+        );
+
+    } catch (error) {
+
+        /* Continue without history changes. */
+
+    }
+
+    updateViewport();
+
+    renderPage(initialPage);
+
+    scheduleViewportUpdate();
+
+}
+
+initialize();
 
 </script>
 
